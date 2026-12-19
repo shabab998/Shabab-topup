@@ -172,7 +172,7 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
       .from("orders")
       .insert([{
         player_uid: uid,
-        package: pack,
+        package_name: pack,
         payment_method: "bKash",
         transaction_id: trx
       }]);
