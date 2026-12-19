@@ -1,1 +1,67 @@
-
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shabab Top-Up</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#17243a;padding:22px;text-align:center}
+header h1{color:#38d9ff;margin:0}
+main{max-width:650px;margin:25px auto;padding:15px}
+h2{color:#38d9ff}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.package{background:#202f46;padding:18px;border:1px solid #344966;border-radius:12px;text-align:center}
+.package b{display:block;font-size:20px;margin-bottom:8px}
+button{background:#00b8d9;color:#00121a;border:0;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer}
+form{background:#202f46;padding:20px;border-radius:12px;margin-top:25px}
+input,select{width:100%;padding:13px;margin:9px 0 17px;border-radius:7px;border:1px solid #53647a;background:#101827;color:white}
+.submit{width:100%;font-size:16px}
+footer{text-align:center;color:#9aabc0;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>SHABAB TOP-UP</h1>
+<p>Free Fire Diamond Top-Up</p>
+</header>
+<main>
+<h2>💎 Diamond Packages</h2>
+<div class="packages">
+<div class="package"><b>25 Diamonds</b>৳25</div>
+<div class="package"><b>50 Diamonds</b>৳40</div>
+<div class="package"><b>100 Diamonds</b>৳90</div>
+<div class="package"><b>200 Diamonds</b>৳100</div>
+<div class="package"><b>500 Diamonds</b>৳500</div>
+<div class="package"><b>1000 Diamonds</b>৳200</div>
+</div>
+<form>
+<h2>Place Your Order</h2>
+<label>Free Fire Player UID</label>
+<input type="text" placeholder="Enter Player UID" required>
+<label>Diamond Package</label>
+<select required>
+<option value="">Select Package</option>
+<option>25 Diamonds - ৳25</option>
+<option>50 Diamonds - ৳40</option>
+<option>100 Diamonds - ৳90</option>
+<option>200 Diamonds - ৳100</option>
+<option>500 Diamonds - ৳500</option>
+<option>1000 Diamonds - ৳200</option>
+</select>
+<label>Payment Method</label>
+<select required>
+<option value="">Select Payment</option>
+<option>bKash</option>
+<option>Nagad</option>
+</select>
+<button class="submit" type="button"
+onclick="alert('Order system setup is coming next!')">
+Continue
+</button>
+</form>
+</main>
+<footer>© 2026 Shabab Top-Up</footer>
+</body>
+</html>
