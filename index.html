@@ -4,83 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shabab Top-Up</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#101827;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-header{
-  text-align:center;
-  background:#17243a;
-  padding:25px;
-}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{text-align:center;background:#17243a;padding:25px}
 header h1{color:#38d9ff}
-main{
-  max-width:600px;
-  margin:25px auto;
-  padding:15px;
-}
+main{max-width:600px;margin:25px auto;padding:15px}
 h2{color:#38d9ff}
-.packages{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.package{
-  background:#202f46;
-  padding:16px;
-  border-radius:12px;
-  text-align:center;
-}
-.note,form{
-  background:#202f46;
-  padding:20px;
-  border-radius:12px;
-  margin-top:20px;
-}
-input,select{
-  width:100%;
-  padding:13px;
-  margin:10px 0 18px;
-  border-radius:7px;
-  border:0;
-  background:#101827;
-  color:white;
-}
-button{
-  width:100%;
-  padding:14px;
-  background:#00c8e8;
-  border:0;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.package{background:#202f46;padding:16px;border-radius:12px;text-align:center}
+form,.note{background:#202f46;padding:20px;border-radius:12px;margin-top:20px}
+input,select{width:100%;padding:13px;margin:10px 0 18px;border-radius:7px;border:0;background:#101827;color:white}
+button{width:100%;padding:14px;background:#00c8e8;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6}
-#message{
-  margin-top:15px;
-  color:#38d9ff;
-  overflow-wrap:anywhere;
-}
-footer{
-  text-align:center;
-  padding:25px;
-  color:#aaa;
-}
+#message{margin-top:15px;color:#38d9ff;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>SHABAB TOP-UP</h1>
-  <p>Free Fire Diamond Top-Up</p>
+<h1>SHABAB TOP-UP</h1>
+<p>Free Fire Diamond Top-Up</p>
 </header>
 
 <main>
@@ -88,47 +36,42 @@ footer{
 <h2>💎 Diamond Packages</h2>
 
 <div class="packages">
-  <div class="package">25 Diamonds<br>৳25</div>
-  <div class="package">50 Diamonds<br>৳40</div>
-  <div class="package">100 Diamonds<br>৳90</div>
-  <div class="package">200 Diamonds<br>৳100</div>
-  <div class="package">500 Diamonds<br>৳500</div>
-  <div class="package">1000 Diamonds<br>৳200</div>
+<div class="package">25 Diamonds<br>৳25</div>
+<div class="package">50 Diamonds<br>৳40</div>
+<div class="package">100 Diamonds<br>৳90</div>
+<div class="package">200 Diamonds<br>৳100</div>
+<div class="package">500 Diamonds<br>৳500</div>
+<div class="package">1000 Diamonds<br>৳200</div>
 </div>
 
 <div class="note">
-  <b>bKash Payment</b>
-  <p>Payment Number: <span id="bkash"></span></p>
-  <p>আপনার প্যাকেজের টাকা Send Money করুন। তারপর Transaction ID দিন।</p>
+<b>bKash Payment</b>
+<p>Payment Number: <span id="bkash"></span></p>
+<p>আপনার প্যাকেজের টাকা Send Money করুন। তারপর Transaction ID দিন।</p>
 </div>
 
 <form id="orderForm">
+<h2>Place Your Order</h2>
 
-  <h2>Place Your Order</h2>
+<label>Free Fire Player UID</label>
+<input id="uid" type="text" placeholder="Player UID লিখুন" required>
 
-  <label>Free Fire Player UID</label>
-  <input id="uid" type="text" placeholder="Player UID লিখুন" required>
+<label>Diamond Package</label>
+<select id="package" required>
+<option value="">প্যাকেজ নির্বাচন করুন</option>
+<option>25 Diamonds - ৳25</option>
+<option>50 Diamonds - ৳40</option>
+<option>100 Diamonds - ৳90</option>
+<option>200 Diamonds - ৳100</option>
+<option>500 Diamonds - ৳500</option>
+<option>1000 Diamonds - ৳200</option>
+</select>
 
-  <label>Diamond Package</label>
-  <select id="package" required>
-    <option value="">প্যাকেজ নির্বাচন করুন</option>
-    <option>25 Diamonds - ৳25</option>
-    <option>50 Diamonds - ৳40</option>
-    <option>100 Diamonds - ৳90</option>
-    <option>200 Diamonds - ৳100</option>
-    <option>500 Diamonds - ৳500</option>
-    <option>1000 Diamonds - ৳200</option>
-  </select>
+<label>bKash Transaction ID</label>
+<input id="trx" type="text" placeholder="Transaction ID লিখুন" required>
 
-  <label>bKash Transaction ID</label>
-  <input id="trx" type="text" placeholder="Transaction ID লিখুন" required>
-
-  <button type="submit" id="submit">
-    Order Submit করুন
-  </button>
-
-  <p id="message"></p>
-
+<button type="submit" id="submit">Order Submit করুন</button>
+<p id="message"></p>
 </form>
 </main>
 
@@ -146,19 +89,28 @@ const db = window.supabase.createClient(
 
 document.getElementById("bkash").textContent = BKASH_NUMBER;
 
-document.getElementById("orderForm").addEventListener("submit", async function(e) {
+const prices = {
+  "25 Diamonds - ৳25": 25,
+  "50 Diamonds - ৳40": 40,
+  "100 Diamonds - ৳90": 90,
+  "200 Diamonds - ৳100": 100,
+  "500 Diamonds - ৳500": 500,
+  "1000 Diamonds - ৳200": 200
+};
 
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const uid = document.getElementById("uid").value.trim();
   const pack = document.getElementById("package").value;
   const trx = document.getElementById("trx").value.trim();
+  const amount = prices[pack];
 
   const message = document.getElementById("message");
   const button = document.getElementById("submit");
 
-  if (!uid || !pack || !trx) {
-    message.textContent = "সব তথ্য পূরণ করুন।";
+  if (!uid || !pack || !trx || !amount) {
+    message.textContent = "সব তথ্য সঠিকভাবে পূরণ করুন।";
     return;
   }
 
@@ -167,36 +119,27 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   message.textContent = "";
 
   try {
-
     const { error } = await db
       .from("orders")
       .insert([{
         player_uid: uid,
         package_name: pack,
+        amount_bdt: amount,
         payment_method: "bKash",
         transaction_id: trx
       }]);
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     message.textContent = "✅ অর্ডার সফলভাবে জমা হয়েছে!";
-
     document.getElementById("orderForm").reset();
 
   } catch (error) {
-
-    message.textContent =
-      "❌ অর্ডার জমা হয়নি: " + error.message;
-
+    message.textContent = "❌ অর্ডার জমা হয়নি: " + error.message;
   } finally {
-
     button.disabled = false;
     button.textContent = "Order Submit করুন";
-
   }
-
 });
 </script>
 
