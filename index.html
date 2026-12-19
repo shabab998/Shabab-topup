@@ -2,23 +2,24 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shabab Top-Up</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{background:#17243a;padding:22px;text-align:center}
-header h1{color:#38d9ff;margin:0}
-main{max-width:650px;margin:25px auto;padding:15px}
+header{text-align:center;background:#17243a;padding:25px}
+header h1{color:#38d9ff}
+main{max-width:600px;margin:25px auto;padding:15px}
 h2{color:#38d9ff}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.package{background:#202f46;padding:18px;border:1px solid #344966;border-radius:12px;text-align:center}
-.package b{display:block;font-size:20px;margin-bottom:8px}
-button{background:#00b8d9;color:#00121a;border:0;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.package{background:#202f46;padding:16px;border-radius:12px;text-align:center}
 form{background:#202f46;padding:20px;border-radius:12px;margin-top:25px}
-input,select{width:100%;padding:13px;margin:9px 0 17px;border-radius:7px;border:1px solid #53647a;background:#101827;color:white}
-.submit{width:100%;font-size:16px}
-footer{text-align:center;color:#9aabc0;padding:25px}
+input,select{width:100%;padding:13px;margin:10px 0 18px;border-radius:7px;border:0;background:#101827;color:white}
+button{width:100%;padding:14px;background:#00c8e8;border:0;border-radius:8px;font-weight:bold}
+.note{background:#17243a;padding:15px;border-radius:10px;margin:15px 0}
+#message{margin-top:15px;color:#38d9ff}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
@@ -29,20 +30,29 @@ footer{text-align:center;color:#9aabc0;padding:25px}
 <main>
 <h2>💎 Diamond Packages</h2>
 <div class="packages">
-<div class="package"><b>25 Diamonds</b>৳25</div>
-<div class="package"><b>50 Diamonds</b>৳40</div>
-<div class="package"><b>100 Diamonds</b>৳90</div>
-<div class="package"><b>200 Diamonds</b>৳100</div>
-<div class="package"><b>500 Diamonds</b>৳500</div>
-<div class="package"><b>1000 Diamonds</b>৳200</div>
+<div class="package">25 Diamonds<br>৳25</div>
+<div class="package">50 Diamonds<br>৳40</div>
+<div class="package">100 Diamonds<br>৳90</div>
+<div class="package">200 Diamonds<br>৳100</div>
+<div class="package">500 Diamonds<br>৳500</div>
+<div class="package">1000 Diamonds<br>৳200</div>
 </div>
-<form>
+
+<div class="note">
+<b>bKash Payment</b>
+<p>Payment Number: <span id="bkash"></span></p>
+<p>আপনার প্যাকেজের টাকা Send Money করুন। তারপর Transaction ID দিন।</p>
+</div>
+
+<form id="orderForm">
 <h2>Place Your Order</h2>
+
 <label>Free Fire Player UID</label>
-<input type="text" placeholder="Enter Player UID" required>
+<input id="uid" type="text" placeholder="Player UID লিখুন" required>
+
 <label>Diamond Package</label>
-<select required>
-<option value="">Select Package</option>
+<select id="package" required>
+<option value="">প্যাকেজ নির্বাচন করুন</option>
 <option>25 Diamonds - ৳25</option>
 <option>50 Diamonds - ৳40</option>
 <option>100 Diamonds - ৳90</option>
@@ -50,18 +60,73 @@ footer{text-align:center;color:#9aabc0;padding:25px}
 <option>500 Diamonds - ৳500</option>
 <option>1000 Diamonds - ৳200</option>
 </select>
-<label>Payment Method</label>
-<select required>
-<option value="">Select Payment</option>
-<option>bKash</option>
-<option>Nagad</option>
-</select>
-<button class="submit" type="button"
-onclick="alert('Order system setup is coming next!')">
-Continue
-</button>
+
+<label>bKash Transaction ID</label>
+<input id="trx" type="text" placeholder="Transaction ID লিখুন" required>
+
+<button type="submit" id="submit">Order Submit করুন</button>
+<p id="message"></p>
 </form>
 </main>
 <footer>© 2026 Shabab Top-Up</footer>
+
+<script>
+const SUPABASE_URL = "https://fdqxgzojzpxcryddjqec.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uG0ZL6CCpzLiCNquBceVvg_P5Xa1waj";
+
+// নিজের bKash নম্বর বসাবেন
+const BKASH_NUMBER = "01680570912";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("bkash").textContent = BKASH_NUMBER;
+
+document.getElementById("orderForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const uid = document.getElementById("uid").value.trim();
+  const pack = document.getElementById("package").value;
+  const trx = document.getElementById("trx").value.trim();
+  const message = document.getElementById("message");
+  const button = document.getElementById("submit");
+
+  if (!uid || !pack || !trx) {
+    message.textContent = "সব তথ্য পূরণ করুন।";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "অপেক্ষা করুন...";
+  message.textContent = "";
+
+  const { data, error } = await db
+    .from("orders")
+    .insert([{
+      player_uid: uid,
+      package: pack,
+      payment_method: "bKash",
+      transaction_id: trx
+    }])
+    .select("order_number")
+    .single();
+
+  if (error) {
+    message.textContent = "অর্ডার জমা হয়নি: " + error.message;
+    button.disabled = false;
+    button.textContent = "Order Submit করুন";
+    return;
+  }
+
+  message.textContent =
+    "অর্ডার সফল! আপনার Order Number: " + data.order_number;
+
+  document.getElementById("orderForm").reset();
+  button.disabled = false;
+  button.textContent = "Order Submit করুন";
+});
+</script>
 </body>
 </html>
